@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getLogisticsState as state, getYardCamera, getSceneBounds, getRoadsideTrees, getCollectionState, drawLogistics } from '../public/logistics.js';
+import { getLogisticsState as state, getYardCamera, getSceneBounds, getRoadsideTrees, getCollectionState, drawLogistics, drawTruck } from '../public/logistics.js';
 import { drawDelivery, getDeliveryState } from '../public/dispatch.js';
 
 test('collection moves one log at a time into three stacks and reverses without jumps', () => {
@@ -40,6 +40,33 @@ test('carrier lifts, transfers and lowers timber before the secured truck depart
   }
   assert.equal(state(0.68).straps, 1);
   assert(state(0.75).truckX > state(0.68).truckX);
+});
+
+test('truck straps fit the height of both log and board loads', () => {
+  for (const cargo of ['logs', 'boards']) {
+    const loads = [];
+    const straps = [];
+    let path = [];
+    const context = new Proxy({
+      createLinearGradient: () => ({ addColorStop() {} }),
+      fillRect(x, y, width, height) {
+        if ((cargo === 'logs' && width === 225 && height === 24)
+          || (cargo === 'boards' && width === 250 && height === 8)) loads.push(y);
+      },
+      beginPath() { path = []; },
+      moveTo(x, y) { path.push([x, y]); },
+      lineTo(x, y) { path.push([x, y]); },
+      stroke() {
+        if (this.strokeStyle === '#dbaa4a') straps.push(path);
+      },
+    }, { get: (target, key) => key in target ? target[key] : () => {} });
+    drawTruck(context, { truckX: 0, loaded: true, straps: 1, wheelRotation: 0 }, cargo);
+    assert.equal(straps.length, 2);
+    for (const strap of straps) {
+      assert.equal(strap[0][1], 510);
+      assert.equal(strap[1][1], Math.min(...loads));
+    }
+  }
 });
 
 test('cargo handoff and camera motion stay continuous and keep the loaded truck in view', () => {

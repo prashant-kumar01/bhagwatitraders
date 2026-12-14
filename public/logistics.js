@@ -3,6 +3,11 @@ const ease = (n) => { const t = clamp(n); return t * t * (3 - 2 * t); };
 const between = (t, start, end) => ease((t - start) / (end - start));
 const mix = (a, b, t) => a + (b - a) * t;
 const stackPositions = [[0, 0], [0, 1], [1, 0]];
+const stackLogOffset = (row, col) => row * 24 + col * 4;
+const logRadius = 12;
+const boardLayers = 7;
+const boardLayerPitch = 9;
+const boardLayerHeight = 8;
 export const COLLECTION_LOG_COUNT = 3 * stackPositions.length;
 
 export function getCollectionState(progress) {
@@ -21,7 +26,7 @@ export function getCollectionState(progress) {
     const sourceY = 520 - sourceRow * 20 - sourceCol * 4;
     const [row, col] = stackPositions[i % stackPositions.length];
     const targetX = [-350, -40, 270][Math.floor(i / stackPositions.length)] - 125 + col * 14 + row * 7;
-    const targetY = 520 - row * 24 - col * 4;
+    const targetY = 520 - stackLogOffset(row, col);
     if (i < active) return { x: targetX, y: targetY, location: 'stacked' };
     if (i > active) return { x: sourceX, y: sourceY, location: 'source' };
     const raisedY = Math.min(sourceY, targetY) - 125;
@@ -245,7 +250,7 @@ export function drawWorker(g, x, feetY, height, pose = 'stand', motion = 0, faci
 function drawBundle(g, x, bottomY) {
   for (const [row, col] of stackPositions) {
     drawTimberLog(g, x - 125 + col * 14 + row * 7,
-      bottomY - row * 24 - col * 4, 225, 12);
+      bottomY - stackLogOffset(row, col), 225, logRadius);
   }
 }
 
@@ -324,15 +329,19 @@ export function drawTruck(g, state, cargo = 'logs') {
   g.fillText('BHAGWATI', 377, 491);
   for (const x of [38, 90, 284, 388]) drawWheel(g, x, 544, 26, state.wheelRotation);
   if (state.loaded) {
-    if (cargo === 'boards') drawBoardBundle(g, 150, 494);
-    else drawBundle(g, 150, 494);
+    const cargoY = 494;
+    if (cargo === 'boards') drawBoardBundle(g, 150, cargoY);
+    else drawBundle(g, 150, cargoY);
+    const cargoTop = cargo === 'boards'
+      ? cargoY - (boardLayers - 1) * boardLayerPitch - boardLayerHeight
+      : cargoY - Math.max(...stackPositions.map(([row, col]) => stackLogOffset(row, col))) - logRadius;
     g.globalAlpha = state.straps;
     g.strokeStyle = '#dbaa4a';
     g.lineWidth = 5;
     for (const x of [70, 235]) {
       g.beginPath();
       g.moveTo(x, 510);
-      g.lineTo(x, 430);
+      g.lineTo(x, cargoTop);
       g.stroke();
     }
     g.globalAlpha = 1;
@@ -392,10 +401,10 @@ function drawCarrier(g, state) {
 }
 
 export function drawBoardBundle(g, x, bottomY) {
-  for (let layer = 0; layer < 7; layer++) {
-    const y = bottomY - layer * 9;
+  for (let layer = 0; layer < boardLayers; layer++) {
+    const y = bottomY - layer * boardLayerPitch;
     g.fillStyle = layer % 2 ? '#c29a5e' : '#dbb77b';
-    g.fillRect(x - 125, y - 8, 250, 8);
+    g.fillRect(x - 125, y - boardLayerHeight, 250, boardLayerHeight);
     g.fillStyle = '#f0d7a3';
     g.fillRect(x + 105, y - 7, 20, 6);
     g.strokeStyle = 'rgba(116,78,40,.35)';
