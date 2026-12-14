@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getLogConversionState, getFactoryStage } from '../public/production.js';
+import { getLogConversionState, getFactoryStage, getFactoryCameraSettings } from '../public/production.js';
 
 test('a round log progressively becomes boards at the fixed saw bank', () => {
   const before = getLogConversionState(0);
@@ -34,4 +34,15 @@ test('guided close-ups run through all five stages before the full-floor view, i
   for (let i = 1; i < stops.length - 1; i++) {
     assert.equal(getFactoryStage(stops[i] - 0.000001), expected[i - 1]);
   }
+});
+
+test('portrait factory overview fits the floor without pushing it into the fog', () => {
+  const view = { distance: 30, halfWidth: 18 };
+  for (const aspect of [320 / 568, 390 / 844, 430 / 932]) {
+    const { fov, distance } = getFactoryCameraSettings(view, aspect, true);
+    assert(distance * Math.tan(fov * Math.PI / 360) * aspect >= view.halfWidth - 1e-10);
+    assert(distance < 100);
+    assert(fov > getFactoryCameraSettings(view, aspect, false).fov);
+  }
+  assert.equal(getFactoryCameraSettings(view, 16 / 9, true).fov, 44);
 });

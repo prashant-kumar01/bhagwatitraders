@@ -21,3 +21,9 @@ export function getFactoryStage(progress) {
   if (progress < 0.88) return 'products';
   return 'overview';
 }
+
+export function getFactoryCameraSettings(view, aspect, overview) {
+  const fov = aspect < 0.75 && overview ? 85 : aspect < 1 ? 55 : 44;
+  const distance = Math.max(view.distance, view.halfWidth / (Math.tan(fov * Math.PI / 360) * aspect));
+  return { fov, distance };
+}

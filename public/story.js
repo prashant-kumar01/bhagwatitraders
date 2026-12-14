@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { COLLECTION_LOG_COUNT, drawLogistics, drawTimberLog, drawWorker, getLogisticsState, getYardCamera, getCollectionState } from './logistics.js';
 import { createLandscape } from './landscape.js';
-import { getLogConversionState, getFactoryStage } from './production.js';
+import { getLogConversionState, getFactoryStage, getFactoryCameraSettings } from './production.js';
 import { getDeliveryState, drawDelivery } from './dispatch.js';
 import { createGodown, getGodownState } from './godown.js';
 
@@ -290,7 +290,7 @@ renderer.domElement.style.touchAction = 'pan-y';
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe4ddcb);
 scene.fog = new THREE.Fog(0xe4ddcb, 45, 85);
-const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 300);
 camera.position.set(0, 11, 24);
 scene.add(new THREE.HemisphereLight(0xfff6e5, 0x8a6a48, 1.4));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -472,7 +472,7 @@ function updateFactoryLabels() {
   };
   const occupied = [...panels, { left: 0, right: canvas.width, top: 0, bottom: siteHeader.getBoundingClientRect().bottom - canvas.top }];
   if (factoryNameboard.visible) {
-    const width = Math.min(canvas.height < 700 && canvas.width > canvas.height ? canvas.width * 0.44 : 560, canvas.width - 32);
+    const width = Math.min(canvas.width < 600 ? canvas.width * 0.7 : canvas.height < 700 && canvas.width > canvas.height ? canvas.width * 0.44 : 560, canvas.width - 32);
     let top = Math.max(12, Math.min(...panels.map(panel => panel.top)));
     if (panels.some(panel => overlaps(bounds(canvas.width / 2, top + width / 16, width), panel))) {
       top = Math.max(...panels.map(panel => panel.bottom)) + 12;
@@ -914,26 +914,36 @@ hoverable.forEach((group, index) => {
   productPicker.append(button);
 });
 
-function factoryCameraPose(view) {
-  const distance = Math.max(view.distance, view.halfWidth / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect));
+function factoryCameraPose(view, distance) {
   const target = new THREE.Vector3(...view.target);
   const position = target.clone().add(new THREE.Vector3(0, distance * 0.42, distance));
   return { target, position };
 }
 
 function moveFactoryCamera(immediate = false) {
-  const { target, position } = factoryCameraPose(factoryViews[activeFactoryView]);
+  const view = factoryViews[activeFactoryView];
+  const { fov, distance } = getFactoryCameraSettings(view, camera.aspect, activeFactoryView === 'overview');
+  const { target, position } = factoryCameraPose(view, distance);
   // Flush any remaining drag damping before starting a guided camera move.
   controls.enableDamping = false;
   controls.update();
   controls.enableDamping = true;
   if (immediate || reducedMotion) {
+    camera.fov = fov;
+    camera.updateProjectionMatrix();
     camera.position.copy(position);
     controls.target.copy(target);
     cameraMove = null;
     controls.update();
   } else {
-    cameraMove = { from: camera.position.clone(), fromTarget: controls.target.clone(), position, target, elapsed: 0 };
+    cameraMove = { from: camera.position.clone(), fromTarget: controls.target.clone(), fromFov: camera.fov, position, target, fov, elapsed: 0 };
+  }
+}
+
+function updateFactoryLabelVisibility() {
+  factoryNameboard.visible = activeFactoryView === 'overview';
+  for (const [key, label] of Object.entries(stationLabels)) {
+    label.visible = activeFactoryView === key || (activeFactoryView === 'overview' && camera.aspect >= 0.75);
   }
 }
 
@@ -944,6 +954,12 @@ function selectFactoryView(name, immediate = false) {
   document.querySelectorAll('[data-factory-view]').forEach((item) => {
     item.setAttribute('aria-pressed', String(item.dataset.factoryView === name));
   });
+  const views = document.querySelector('.factory-views');
+  const selected = views.querySelector(`[data-factory-view="${name}"]`);
+  const bounds = views.getBoundingClientRect();
+  const selectedBounds = selected.getBoundingClientRect();
+  if (selectedBounds.left < bounds.left) views.scrollLeft -= bounds.left - selectedBounds.left;
+  else if (selectedBounds.right > bounds.right) views.scrollLeft += selectedBounds.right - bounds.right;
   document.getElementById('factory-station-label').textContent = view.label;
   document.getElementById('factory-station-title').textContent = view.title;
   document.getElementById('factory-station-description').textContent = view.description;
@@ -952,10 +968,7 @@ function selectFactoryView(name, immediate = false) {
   document.getElementById('factory-next-station').hidden = activeFactoryView !== 'conversion';
   stationRing.visible = !['overview', 'products'].includes(activeFactoryView);
   stationRing.position.set(view.target[0], 0.035, view.target[2]);
-  factoryNameboard.visible = activeFactoryView === 'overview';
-  for (const [key, label] of Object.entries(stationLabels)) {
-    label.visible = activeFactoryView === 'overview' || activeFactoryView === key;
-  }
+  updateFactoryLabelVisibility();
   moveFactoryCamera(immediate);
 }
 document.querySelector('.factory-viewbar').addEventListener('click', (event) => {
@@ -996,8 +1009,10 @@ function resizeFactory() {
   if (!w || !h) return;
   renderer.setSize(w, h);
   camera.aspect = w / h;
-  camera.fov = camera.aspect < 1 ? 55 : 44;
-  camera.updateProjectionMatrix();
+  scene.fog.near = camera.aspect < 0.75 ? 100 : 45;
+  scene.fog.far = camera.aspect < 0.75 ? 200 : 85;
+  floor.scale.setScalar(camera.aspect < 0.75 ? 4 : 1);
+  updateFactoryLabelVisibility();
   godown.resize(w, h);
   moveFactoryCamera(true);
 }
@@ -1051,7 +1066,7 @@ function frame(now) {
   const outboundA = smooth(deliveryProgress / 0.08);
   const godownA = godownState.opacity;
   const dispatchA = outboundA * (1 - godownA);
-  const showroomOpacity = smooth((showroomProgress - 0.12) / 0.2) * (1 - smooth((showroomProgress - 0.55) / 0.2));
+  const showroomOpacity = smooth((showroomProgress - 0.12) / 0.2) * (1 - smooth((showroomProgress - 0.72) / 0.28));
   setOpacity(showroomTransition, showroomOpacity);
   showroomTransition.inert = showroomOpacity < 0.1;
   setOpacity(showroomWash, smooth(showroomProgress));
@@ -1074,7 +1089,7 @@ function frame(now) {
   setOpacity(logisticsCanvas, logisticsA);
   setOpacity(factoryEl, factoryA);
   setOpacity(dispatchCanvas, dispatchA);
-  setOpacity(godownEl, godownA);
+  setOpacity(godownEl, godownA * (1 - smooth((showroomProgress - 0.1) / 0.9)));
   const godownHudOpacity = godownA * (1 - smooth(showroomProgress / 0.2));
   setOpacity(godownHud, godownHudOpacity);
   godownHud.inert = godownHudOpacity < 0.1;
@@ -1143,6 +1158,8 @@ function frame(now) {
       const amount = smooth(cameraMove.elapsed / 0.85);
       camera.position.lerpVectors(cameraMove.from, cameraMove.position, amount);
       controls.target.lerpVectors(cameraMove.fromTarget, cameraMove.target, amount);
+      camera.fov = THREE.MathUtils.lerp(cameraMove.fromFov, cameraMove.fov, amount);
+      camera.updateProjectionMatrix();
       if (amount === 1) cameraMove = null;
     }
     controls.update();

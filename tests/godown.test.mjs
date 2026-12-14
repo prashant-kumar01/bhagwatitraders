@@ -41,12 +41,15 @@ test('godown rack signs display only their product category', () => {
     },
   };
   try {
-    createGodown({
+    const godown = createGodown({
       boardModels: [new Group(), new Group(), new Group()],
       doorModel: new Group(),
       windowModel: new Group(),
     });
     assert.deepEqual(labels, ['BHAGWATI GODOWN', 'BOARDS', 'BOARDS', 'BOARDS', 'DOORS', 'DOORS', 'WINDOWS']);
+    const mainSign = godown.scene.children.find(child => child.isSprite);
+    assert.equal(mainSign.material.depthTest, false);
+    assert.equal(mainSign.renderOrder, 1);
   } finally {
     if (previousDocument === undefined) delete globalThis.document;
     else globalThis.document = previousDocument;

@@ -64,7 +64,7 @@ export function createGodown({ boardModels, doorModel, windowModel }) {
     return mesh;
   }
 
-  function sign(text, width, x, y, z, parent = scene) {
+  function sign(text, width, x, y, z, parent = scene, alwaysVisible = false) {
     const canvas = document.createElement('canvas');
     canvas.width = 1024;
     canvas.height = 128;
@@ -81,7 +81,8 @@ export function createGodown({ boardModels, doorModel, windowModel }) {
     g.fillText(text, 512, 64, 970);
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture }));
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: !alwaysVisible }));
+    if (alwaysVisible) sprite.renderOrder = 1;
     sprite.scale.set(width, width / 8, 1);
     sprite.position.set(x, y, z);
     parent.add(sprite);
@@ -97,7 +98,6 @@ export function createGodown({ boardModels, doorModel, windowModel }) {
     }
   }
   for (const z of [-28, -14, 0, 14, 28]) {
-    box(43, 0.35, 0.4, steel, 0, 14, z);
     for (const x of [-10, 0, 10]) box(5, 0.12, 0.6, lamp, x, 13.4, z);
   }
   for (const x of [-5.7, 5.7]) box(0.1, 0.025, 64, safety, x, 0.025, 0);
@@ -108,7 +108,7 @@ export function createGodown({ boardModels, doorModel, windowModel }) {
     arrow.position.set(0, 0.05, z - 1.1);
     scene.add(arrow);
   }
-  sign('BHAGWATI GODOWN', 21, 0, 11.7, -32);
+  sign('BHAGWATI GODOWN', 21, 0, 11.7, -32, scene, true);
 
   function rack(name, zone, x, z) {
     const group = new THREE.Group();
