@@ -31,7 +31,10 @@ test('static build serves a catalogue and local 3D assets under a repository pat
     const base = `http://127.0.0.1:${server.address().port}/repository/`;
     const html = await (await fetch(base)).text();
     assert.match(html, /data-site-mode="static"/);
-    assert.doesNotMatch(html, /id="enquiry-form"/);
+    assert.match(html, /id="enquiry-form"/);
+    assert.match(html, /type="submit" disabled aria-describedby="form-msg"/);
+    assert.match(html, /Enquiry submission is currently unavailable/);
+    assert.doesNotMatch(html, /Learning project only/);
     assert.match(html, /"\.\/vendor\/three\/build\/three\.module\.js"/);
     const products = await (await fetch(base + 'products.json')).json();
     assert.equal(products.length, 18);

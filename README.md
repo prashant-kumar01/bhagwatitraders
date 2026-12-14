@@ -17,7 +17,7 @@ The database file is created automatically at `data/bhagwati.db` and seeded with
 
 ## Static learning site
 
-Run `npm run build:pages` to create a self-contained `pages-site/` folder for static hosting such as GitHub Pages. The folder must not already exist; to build another copy, run `node scripts/build-pages.cjs /path/to/new-output-directory`. The static version contains the built-in 18 product samples, not the live database or enquiries. Search, filters and the interactive journey work, but the enquiry form and admin features are unavailable. Product changes require a new build and publication.
+Run `npm run build:pages` to create a self-contained `pages-site/` folder for static hosting such as GitHub Pages. The folder must not already exist; to build another copy, run `node scripts/build-pages.cjs /path/to/new-output-directory`. The static version contains the built-in 18 product samples, not the live database or enquiries. Search, filters and the interactive journey work; the enquiry form is visible but cannot submit, and admin features are unavailable. Product changes require a new build and publication.
 
 ## Configuration
 

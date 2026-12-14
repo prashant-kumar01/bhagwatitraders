@@ -380,8 +380,3 @@ dialog .close {
   * { transition: none !important; }
   .product-photo, .showroom-sample:hover .product-photo { transform: none; }
 }
-
-
-/* The GitHub Pages build is a static learning site. */
-body[data-site-mode="static"] a[href="#enquire"] { display: none; }
-.static-notice { margin: 0; padding: .7rem 1rem; text-align: center; background: #e8dcc0; color: #3c3828; }

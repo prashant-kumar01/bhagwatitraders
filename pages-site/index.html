@@ -16,9 +16,9 @@
     <nav aria-label="Main navigation">
       <a href="#catalogue">Catalogue</a>
       <a href="#categories">Categories</a>
+      <a href="#enquire">Enquire</a>
     </nav>
   </header>
-  <p class="static-notice">Learning project only. This static website cannot accept enquiries.</p>
 
   <main id="top">
     <section class="story" id="story" aria-label="From forest to factory, godown, showroom and your project">
@@ -139,7 +139,7 @@
         <header class="showroom-intro">
           <p class="eyebrow">Bhagwati Godown / Showroom</p>
           <h2 id="catalogue-title">The journey becomes yours.</h2>
-          <p>From the forest, through our factory, into storage. Now explore the product collection.</p>
+          <p>From the forest, through our factory, into storage. Now explore the real collection and tell us what you want to create.</p>
           <div class="journey-trail" aria-label="Your journey">
             <span>Forest</span><span>Timber yard</span><span>Factory</span><span>Godown</span><strong>You're in the showroom</strong>
           </div>
@@ -166,14 +166,47 @@
             </label>
           </div>
         </div>
-        <p class="catalogue-note">Explore our boards, doors and windows in the photos below. Hover to tilt; select a photo for a larger view. Product details are illustrative.</p>
+        <p class="catalogue-note">Explore our boards, doors and windows in the photos below. Hover to tilt; select a photo for a larger view. Confirm material, grade, sizes and pricing with our team.</p>
         <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
         <p class="status" id="status" role="status"></p>
         <div class="product-grid" id="product-grid"></div>
-
+        <div class="catalogue-outro">
+          <div>
+            <p class="eyebrow">Next / Your project</p>
+            <h3>Found something for your space?</h3>
+            <p>Choose Enquire on any product to carry your selection forward, or share your own requirement below.</p>
+          </div>
+          <a class="btn primary" href="#enquire">Continue to your enquiry &darr;</a>
+        </div>
       </section>
 
-
+      <section id="enquire" class="enquire" aria-labelledby="enquire-title">
+        <div class="enquiry-intro">
+          <p class="eyebrow">Chapter 10 / From the showroom to your project</p>
+          <h2 id="enquire-title">Let's make it yours.</h2>
+          <p>Enquiry submission is currently unavailable.</p>
+          <p class="muted">Request a quote with applicable taxes and transport charges.</p>
+          <ol class="enquiry-steps" aria-label="Enquiry steps">
+            <li>1. Choose a product</li>
+            <li>2. Share your sizes</li>
+            <li>3. Request a quote</li>
+          </ol>
+        </div>
+        <form id="enquiry-form" class="enquiry-form" novalidate>
+          <label>Name *<input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>Phone *<input name="phone" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+91 98xxxxxx"></label>
+          <label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+          <label>Quantity<input name="quantity" type="number" min="1" max="10000" value="1"></label>
+          <label>Product
+            <select name="product_id" id="enquiry-product">
+              <option value="">General enquiry</option>
+            </select>
+          </label>
+          <label class="full">Message<textarea name="message" rows="4" maxlength="1000" placeholder="Size, thickness, finish, delivery location…"></textarea></label>
+          <button class="btn primary" type="submit" disabled aria-describedby="form-msg">Send enquiry</button>
+          <p class="form-msg full" id="form-msg" role="alert">Enquiry submission is currently unavailable.</p>
+        </form>
+      </section>
     </section>
   </main>
 

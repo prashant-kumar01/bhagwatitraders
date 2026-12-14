@@ -18,7 +18,7 @@
     for (const c of children) node.append(c);
     return node;
   };
-  const inr = (n) => (n > 0 ? '₹' + n.toLocaleString('en-IN') : staticSite ? 'Price not listed' : 'Price on enquiry');
+  const inr = (n) => (n > 0 ? '₹' + n.toLocaleString('en-IN') : 'Price on enquiry');
 
   async function api(path, options) {
     const res = await fetch(path, options);
@@ -76,7 +76,7 @@
   function productCard(p) {
     const actions = el('div', { class: 'product-actions' }, [
       el('button', { class: 'btn ghost', type: 'button', 'data-details': p.id, text: 'Details' }),
-      ...(staticSite ? [] : [el('button', { class: 'btn primary', type: 'button', 'data-enquire': p.id, text: 'Enquire' })]),
+      el('button', { class: 'btn primary', type: 'button', 'data-enquire': p.id, text: 'Enquire' }),
     ]);
     return el('article', { class: 'product-card' }, [
       productThumb(p),
@@ -86,7 +86,7 @@
         el('p', { text: p.description }),
         el('div', { class: 'price', text: inr(p.price_inr) + (p.price_inr > 0 ? ' / ' + p.unit : '') }),
         ...(p.stock_confirmed === 0
-          ? [el('span', { class: 'tag', text: staticSite ? 'Availability not listed' : 'Availability on enquiry' })]
+          ? [el('span', { class: 'tag', text: 'Availability on enquiry' })]
           : p.in_stock ? [] : [el('span', { class: 'tag out', text: 'Out of stock' })]),
         actions,
       ]),
@@ -153,10 +153,8 @@
     renderCategoryCards(categories);
     renderFilters(categories);
     renderShowroom(products);
-    if (!staticSite) {
-      const pick = products.map((p) => el('option', { value: p.id, text: `${p.name} (${LABELS[p.category]})` }));
-      $('#enquiry-product').replaceChildren(el('option', { value: '', text: 'General enquiry' }), ...pick);
-    }
+    const pick = products.map((p) => el('option', { value: p.id, text: `${p.name} (${LABELS[p.category]})` }));
+    $('#enquiry-product').replaceChildren(el('option', { value: '', text: 'General enquiry' }), ...pick);
   }
 
   function setCategory(cat) {
@@ -174,14 +172,14 @@
       el('dt', { text: 'Size' }), el('dd', { text: p.size || '—' }),
       el('dt', { text: 'Thickness' }), el('dd', { text: p.thickness_mm ? p.thickness_mm + ' mm' : 'Confirm on enquiry' }),
       el('dt', { text: 'Price' }), el('dd', { text: inr(p.price_inr) + (p.price_inr > 0 ? ' / ' + p.unit : '') }),
-      el('dt', { text: 'Availability' }), el('dd', { text: p.stock_confirmed === 0 ? (staticSite ? 'Not listed' : 'Confirm on enquiry') : p.in_stock ? 'In stock' : 'Out of stock' }),
+      el('dt', { text: 'Availability' }), el('dd', { text: p.stock_confirmed === 0 ? 'Confirm on enquiry' : p.in_stock ? 'In stock' : 'Out of stock' }),
     ]);
     $('#dialog-body').replaceChildren(el('div', { class: 'dialog-inner' }, [
       productThumb(p, false),
       el('h2', { id: 'dialog-title', text: p.name }),
       el('p', { text: p.description }),
       spec,
-      ...(staticSite ? [] : [el('button', { class: 'btn primary', type: 'button', 'data-enquire': p.id, text: 'Enquire about this product' })]),
+      el('button', { class: 'btn primary', type: 'button', 'data-enquire': p.id, text: 'Enquire about this product' }),
     ]));
     if (!dialog.open) dialog.showModal();
   }
@@ -198,6 +196,10 @@
     const msg = $('#form-msg');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (staticSite) {
+        msg.textContent = 'Enquiry submission is currently unavailable.';
+        return;
+      }
       msg.className = 'form-msg full';
       const fd = new FormData(form);
       const body = Object.fromEntries(fd.entries());
@@ -295,7 +297,7 @@
 
   async function init() {
     setupEvents();
-    if (!staticSite) setupForm();
+    setupForm();
     try {
       await loadCategories();
     } catch (err) {

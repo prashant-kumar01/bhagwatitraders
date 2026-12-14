@@ -37,29 +37,13 @@ const index = path.join(destination, 'index.html');
 let html = fs.readFileSync(index, 'utf8');
 for (const [from, to] of [
   ['<body>', '<body data-site-mode="static">'],
-  ['</header>\n\n  <main', '</header>\n  <p class="static-notice">Learning project only. This static website cannot accept enquiries.</p>\n\n  <main'],
-  ['      <a href="#enquire">Enquire</a>\n', ''],
   ['"/vendor/three/', '"./vendor/three/'],
-  ['Now explore the real collection and tell us what you want to create.', 'Now explore the product collection.'],
-  ['Confirm material, grade, sizes and pricing with our team.', 'Product details are illustrative.'],
+  ['Send us your requirement, size or drawing. We reply with pricing and availability.', 'Enquiry submission is currently unavailable.'],
+  ['<button class="btn primary" type="submit">Send enquiry</button>', '<button class="btn primary" type="submit" disabled aria-describedby="form-msg">Send enquiry</button>'],
+  ['<p class="form-msg full" id="form-msg" role="alert"></p>', '<p class="form-msg full" id="form-msg" role="alert">Enquiry submission is currently unavailable.</p>'],
 ]) {
   if (!html.includes(from)) throw new Error(`Cannot prepare static site: missing ${from}`);
   html = html.replaceAll(from, to);
 }
-for (const [start, end] of [
-  ['        <div class="catalogue-outro">', '\n      </section>'],
-  ['      <section id="enquire"', '\n    </section>\n  </main>'],
-]) {
-  const from = html.indexOf(start);
-  const to = html.indexOf(end, from);
-  if (from < 0 || to < 0) throw new Error(`Cannot prepare static site: missing ${start}`);
-  html = html.slice(0, from) + html.slice(to);
-}
 fs.writeFileSync(index, html);
-fs.appendFileSync(path.join(destination, 'styles.css'), `
-
-/* The GitHub Pages build is a static learning site. */
-body[data-site-mode="static"] a[href="#enquire"] { display: none; }
-.static-notice { margin: 0; padding: .7rem 1rem; text-align: center; background: #e8dcc0; color: #3c3828; }
-`);
 console.log(`Static site prepared at ${destination}`);
