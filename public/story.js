@@ -32,12 +32,6 @@ const deliveryDetail = document.getElementById('delivery-detail');
 const godownEl = document.getElementById('godown');
 const godownHud = document.getElementById('godown-hud');
 const godownButtons = [...document.querySelectorAll('[data-godown-view]')];
-const godownCopy = {
-  all: 'Godown',
-  boards: 'Boards',
-  doors: 'Doors',
-  windows: 'Windows',
-};
 let selectedGodownZone = null;
 let guidedGodownZone = 'all';
 godownButtons.forEach(button => button.addEventListener('click', () => {
@@ -1101,7 +1095,6 @@ function frame(now) {
   if (godownEl.dataset.view !== godownZone) {
     godownEl.dataset.view = godownZone;
     godownButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.godownView === godownZone)));
-    document.getElementById('godown-title').textContent = godownCopy[godownZone];
   }
   const deliveryCopyOpacity = dispatchA * (1 - smooth(godownProgress / 0.1));
   setOpacity(dispatchCopy, deliveryCopyOpacity);
