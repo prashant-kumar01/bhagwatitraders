@@ -95,14 +95,9 @@ section { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); }
 #godown { opacity: 0; pointer-events: none; background: #e4ddca; }
 .godown-hud {
   position: absolute; inset: 6rem clamp(1rem, 3vw, 2rem) 1.5rem; z-index: 3;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem;
   opacity: 0; pointer-events: none;
 }
-.godown-caption { max-width: 440px; padding: 1rem 1.25rem; border-radius: var(--radius); background: rgba(253,250,239,.94); box-shadow: var(--shadow); }
-.godown-caption h2 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
-.godown-caption p { font-size: .85rem; margin: .4rem 0 0; }
-.godown-caption .eyebrow { color: #446657; font-size: .7rem; }
-.godown-caption .scene-hint { color: var(--muted); font-size: .72rem; }
 .factory-viewbar.godown-viewbar { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; width: 100%; align-self: center; }
 .dispatch-copy {
   position: absolute; top: 6rem; left: clamp(1rem, 5vw, 4rem); z-index: 3;
