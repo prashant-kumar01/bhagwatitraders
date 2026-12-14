@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bhagwati Traders - wooden boards, doors, windows and made-to-order wooden items.">
+  <title>Bhagwati Traders — Wooden boards, doors &amp; windows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Bhagwati Traders home">
+      <span class="brand-mark">BT</span>
+      <span>Bhagwati Traders</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#catalogue">Catalogue</a>
+      <a href="#categories">Categories</a>
+      <a href="#enquire">Enquire</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="story" id="story" aria-label="From forest to factory, godown, showroom and your project">
+      <div class="stage">
+        <canvas id="forest" class="layer" role="img" aria-label="Trees are felled, then a crane lifts the logs one at a time into stacks at the timber collection centre"></canvas>
+        <video id="kv-video" class="layer" muted playsinline preload="none" aria-hidden="true" hidden></video>
+        <canvas id="logistics" class="layer" role="img" aria-label="Original animation: a yard crew checks timber and directs loading as a carrier loads wooden logs onto a truck, which drives to Bhagwati Factory where a worker welcomes the delivery"></canvas>
+        <div id="factory" class="layer" aria-label="Interactive 3D factory: round logs are sawn into boards before the timber feed, cutting line and board press, with workers and product displays"></div>
+        <canvas id="dispatch" class="layer" role="img" aria-label="Finished boards are loaded onto a truck at Bhagwati Factory, delivered to Bhagwati Godown and unloaded into storage"></canvas>
+        <div id="godown" class="layer" role="img" aria-label="Inside the large Bhagwati Godown: plywood, MDF and blockboard stacks, racks of wooden doors, and grouped wooden windows"></div>
+
+        <div class="chapter forest-copy" data-from="0" data-to="0.17">
+          <p class="eyebrow">Chapter 1 / The living forest</p>
+          <h2>Every board starts as a tree.</h2>
+          <p class="scene-hint">Move your pointer through the grove. Follow the timber as you scroll.</p>
+        </div>
+        <div class="chapter felling-copy" data-from="0.16" data-to="0.35">
+          <p class="eyebrow">Chapter 2</p>
+          <h2>Felled, sawn and seasoned with care.</h2>
+        </div>
+        <div class="chapter yard-copy" data-from="0.35" data-to="0.51">
+          <p class="eyebrow">Chapter 3</p>
+          <h2>The timber collection centre.</h2>
+          <p id="yard-detail" aria-live="polite" aria-atomic="true">Freshly gathered timber is checked here before joining the stock.</p>
+          <p class="scene-hint" id="collection-status" role="status" hidden></p>
+          <div class="yard-areas" role="group" aria-label="Explore the timber collection centre">
+            <button type="button" data-yard-area="0" aria-pressed="true">01 Intake</button>
+            <button type="button" data-yard-area="1" aria-pressed="false">02 Sorting</button>
+            <button type="button" data-yard-area="2" aria-pressed="false">03 Dispatch</button>
+          </div>
+        </div>
+        <div class="chapter logistics-copy" data-from="0.51" data-to="0.84">
+          <p class="eyebrow">Chapter 4</p>
+          <h2>Load. Secure. Deliver.</h2>
+          <p id="logistics-step">The carrier grips a bundle of logs from the collection yard.</p>
+          <p class="media-note" id="video-note" hidden>The truck clip could not load. Check your connection.</p>
+        </div>
+        <div class="chapter arrival-copy" data-from="0.84" data-to="0.93">
+          <p class="eyebrow">Chapter 5</p>
+          <h2>Welcome to Bhagwati Factory.</h2>
+          <p>The timber has arrived. Keep scrolling to step inside.</p>
+        </div>
+        <div class="chapter factory-copy" data-from="0.93" data-to="1">
+          <div class="factory-header">
+            <div>
+              <p class="eyebrow">Chapter 6 / Factory tour</p>
+              <h2>Production floor</h2>
+            </div>
+          </div>
+          <div class="factory-tour">
+            <div class="factory-caption" aria-live="polite">
+              <p class="eyebrow" id="factory-station-label">Stage 01</p>
+              <h3 id="factory-station-title">Logs to boards</h3>
+              <p id="factory-station-description">Logs are sawn into flat boards.</p>
+              <p class="factory-help">Drag to explore. Illustrative process.</p>
+              <div id="factory-product-picker" class="factory-product-picker" role="group" aria-label="Explore finished products" hidden></div>
+              <button type="button" class="factory-next factory-next-step" id="factory-next-station">Next: 02 / Timber feed &rarr;</button>
+              <a class="factory-next" href="#showroom-runway">Dispatch &amp; godown &darr;</a>
+            </div>
+            <div class="factory-viewbar" role="group" aria-label="Factory controls and camera views">
+              <div class="factory-actions" role="group" aria-label="Factory controls">
+                <span class="factory-status" id="factory-run-state" role="status">Line running</span>
+                <button class="btn ghost" id="machinery-toggle" type="button" aria-pressed="false" aria-label="Pause machinery">Pause</button>
+                <a class="btn primary" href="#catalogue" aria-label="Enter the showroom">Showroom</a>
+              </div>
+              <button type="button" data-factory-view="conversion" aria-pressed="true"><span>Stage 01</span>Logs to boards</button>
+              <button type="button" data-factory-view="feed" aria-pressed="false"><span>Stage 02</span>Timber feed</button>
+              <button type="button" data-factory-view="cutting" aria-pressed="false"><span>Stage 03</span>Cutting</button>
+              <button type="button" data-factory-view="press" aria-pressed="false"><span>Stage 04</span>Board press</button>
+              <button type="button" data-factory-view="products" aria-pressed="false"><span>Stage 05</span>Products</button>
+              <button type="button" data-factory-view="overview" aria-pressed="false"><span>Overview</span>Full floor</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="product-info" id="product-info" aria-label="Factory product details" aria-live="polite" hidden></aside>
+        <div class="dispatch-copy" id="dispatch-copy" inert>
+          <p class="eyebrow">Chapter 7 / Factory to godown</p>
+          <h2 id="delivery-title">Finished boards, ready to travel.</h2>
+          <p id="delivery-detail" aria-live="polite">A forklift loads our finished boards onto the delivery truck.</p>
+          <p class="scene-hint">Scroll to follow the journey.</p>
+        </div>
+        <div class="godown-hud" id="godown-hud" inert>
+          <div class="godown-caption">
+            <p class="eyebrow">Chapter 8 / Inside Bhagwati Godown</p>
+            <h2 id="godown-title">Inside Bhagwati Godown.</h2>
+            <p id="godown-detail" aria-live="polite">A spacious stock hall with separate bays for board stacks, doors and wooden windows.</p>
+            <p class="scene-hint">Scroll through the hall, or choose a storage bay. Illustrative stock; confirm availability with us.</p>
+          </div>
+          <div class="factory-viewbar godown-viewbar" role="group" aria-label="Explore godown storage bays">
+            <button type="button" data-godown-view="all" aria-pressed="true"><span>Explore</span>Full godown</button>
+            <button type="button" data-godown-view="boards" aria-pressed="false"><span>Bay A</span>Board stacks</button>
+            <button type="button" data-godown-view="doors" aria-pressed="false"><span>Bay B</span>Doors</button>
+            <button type="button" data-godown-view="windows" aria-pressed="false"><span>Bay C</span>Windows</button>
+          </div>
+        </div>
+        <div class="showroom-wash" id="showroom-wash" aria-hidden="true"></div>
+        <div class="showroom-transition" id="showroom-transition" inert>
+          <div class="showroom-message">
+            <p class="eyebrow">Chapter 9 / The godown collection</p>
+            <h2>From our godown.<br>Into your space.</h2>
+            <p>Explore the real boards, doors and windows from our collection.</p>
+          </div>
+          <div>
+            <div class="showroom-samples" id="showroom-samples" role="group" aria-label="Choose a showroom collection">
+              <a class="btn primary" href="#catalogue">Explore the collection</a>
+            </div>
+            <p class="showroom-scroll">Choose a collection, or keep scrolling to browse <span aria-hidden="true">&darr;</span></p>
+          </div>
+        </div>
+        <div class="scroll-hint" id="scroll-hint">Scroll to continue ↓</div>
+      </div>
+      <div class="story-timeline" id="story-timeline" aria-hidden="true"></div>
+      <div class="factory-runway" id="factory-runway" aria-hidden="true"></div>
+      <div class="showroom-runway" id="showroom-runway" aria-hidden="true"></div>
+
+      <section id="catalogue" class="catalogue" aria-labelledby="catalogue-title">
+        <header class="showroom-intro">
+          <p class="eyebrow">Bhagwati Godown / Showroom</p>
+          <h2 id="catalogue-title">The journey becomes yours.</h2>
+          <p>From the forest, through our factory, into storage. Now explore the real collection and tell us what you want to create.</p>
+          <div class="journey-trail" aria-label="Your journey">
+            <span>Forest</span><span>Timber yard</span><span>Factory</span><span>Godown</span><strong>You're in the showroom</strong>
+          </div>
+        </header>
+        <section id="categories" class="categories" aria-labelledby="categories-title">
+          <h3 id="categories-title">Choose your collection</h3>
+          <div class="category-grid" id="category-grid"></div>
+        </section>
+        <div class="catalogue-head">
+          <h3>Explore the catalogue</h3>
+          <div class="controls">
+            <label class="search">
+              <span class="visually-hidden">Search products</span>
+              <input type="search" id="search" placeholder="Search plywood, teak, sal…" autocomplete="off">
+            </label>
+            <label>
+              <span class="visually-hidden">Sort products</span>
+              <select id="sort">
+                <option value="id_asc">Featured</option>
+                <option value="price_asc">Price: low to high</option>
+                <option value="price_desc">Price: high to low</option>
+                <option value="newest">Newest first</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p class="catalogue-note">Explore our boards, doors and windows in the photos below. Hover to tilt; select a photo for a larger view. Confirm material, grade, sizes and pricing with our team.</p>
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+        <p class="status" id="status" role="status"></p>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="catalogue-outro">
+          <div>
+            <p class="eyebrow">Next / Your project</p>
+            <h3>Found something for your space?</h3>
+            <p>Choose Enquire on any product to carry your selection forward, or share your own requirement below.</p>
+          </div>
+          <a class="btn primary" href="#enquire">Continue to your enquiry &darr;</a>
+        </div>
+      </section>
+
+      <section id="enquire" class="enquire" aria-labelledby="enquire-title">
+        <div class="enquiry-intro">
+          <p class="eyebrow">Chapter 10 / From the showroom to your project</p>
+          <h2 id="enquire-title">Let's make it yours.</h2>
+          <p>Send us your requirement, size or drawing. We reply with pricing and availability.</p>
+          <p class="muted">Request a quote with applicable taxes and transport charges.</p>
+          <ol class="enquiry-steps" aria-label="Enquiry steps">
+            <li>1. Choose a product</li>
+            <li>2. Share your sizes</li>
+            <li>3. Request a quote</li>
+          </ol>
+        </div>
+        <form id="enquiry-form" class="enquiry-form" novalidate>
+          <label>Name *<input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>Phone *<input name="phone" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+91 98xxxxxx"></label>
+          <label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+          <label>Quantity<input name="quantity" type="number" min="1" max="10000" value="1"></label>
+          <label>Product
+            <select name="product_id" id="enquiry-product">
+              <option value="">General enquiry</option>
+            </select>
+          </label>
+          <label class="full">Message<textarea name="message" rows="4" maxlength="1000" placeholder="Size, thickness, finish, delivery location…"></textarea></label>
+          <button class="btn primary" type="submit">Send enquiry</button>
+          <p class="form-msg full" id="form-msg" role="alert"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="product-dialog" aria-labelledby="dialog-title">
+    <button class="close" type="button" aria-label="Close">✕</button>
+    <div id="dialog-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>© Bhagwati Traders. Wooden boards, doors and windows.</p>
+  </footer>
+
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+  </script>
+  <script type="module" src="story.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
