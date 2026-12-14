@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { drawLogistics, drawTimberLog, drawWorker, getLogisticsState, getYardCamera, getCollectionState } from './logistics.js';
+import { COLLECTION_LOG_COUNT, drawLogistics, drawTimberLog, drawWorker, getLogisticsState, getYardCamera, getCollectionState } from './logistics.js';
 import { createLandscape } from './landscape.js';
 import { getLogConversionState, getFactoryStage } from './production.js';
 import { getDeliveryState, drawDelivery } from './dispatch.js';
@@ -33,10 +33,10 @@ const godownEl = document.getElementById('godown');
 const godownHud = document.getElementById('godown-hud');
 const godownButtons = [...document.querySelectorAll('[data-godown-view]')];
 const godownCopy = {
-  all: ['Inside Bhagwati Godown.', 'A spacious stock hall with separate bays for board stacks, doors and wooden windows.'],
-  boards: ['Board after board. Stack after stack.', 'Explore the plywood, MDF and blockboard bays, with supported stacks arranged along the aisle.'],
-  doors: ['Doors, stored and ready to explore.', 'Rows of panelled wooden doors are held upright in dedicated storage racks.'],
-  windows: ['A bay for every window.', 'Wooden frames and divided-light windows are grouped together in their own storage bay.'],
+  all: 'Godown',
+  boards: 'Boards',
+  doors: 'Doors',
+  windows: 'Windows',
 };
 let selectedGodownZone = null;
 let guidedGodownZone = 'all';
@@ -44,12 +44,12 @@ godownButtons.forEach(button => button.addEventListener('click', () => {
   selectedGodownZone = button.dataset.godownView;
 }));
 const deliveryCopy = {
-  loading: ['Finished boards, ready to travel.', 'A forklift collects the finished boards from Bhagwati Factory and loads the delivery truck.'],
-  secured: ['Loaded. Secured. Ready.', 'The board packs are strapped onto the trailer before the truck leaves the factory.'],
-  driving: ['On the way to Bhagwati Godown.', 'The same truck carries our finished boards from production to storage.'],
-  arrived: ['Welcome to Bhagwati Godown.', 'The loaded truck pulls up beside the receiving bay, ready to unload.'],
-  unloading: ['From the trailer into storage.', 'The forklift lifts the board packs off the truck and places them inside the godown.'],
-  stored: ['Delivered. Now step inside.', 'The finished boards are stored. Keep scrolling through the entrance into Bhagwati Godown.'],
+  loading: ['Finished boards, ready to travel.'],
+  secured: ['Loaded. Secured. Ready.'],
+  driving: ['On the way to Bhagwati Godown.'],
+  arrived: ['Welcome to Bhagwati Godown.'],
+  unloading: ['From the trailer into storage.'],
+  stored: ['Delivered. Now step inside.'],
 };
 const video = document.getElementById('kv-video');
 const factoryEl = document.getElementById('factory');
@@ -1035,7 +1035,7 @@ function frame(now) {
   const collectionProgress = clamp((p - 0.36) / 0.09);
   collectionStatus.hidden = p < 0.36 || collectionProgress >= 1;
   if (!collectionStatus.hidden) {
-    const text = `Crane stacking log ${Math.floor(collectionProgress * 18) + 1} of 18.`;
+    const text = `Crane stacking log ${Math.floor(collectionProgress * COLLECTION_LOG_COUNT) + 1} of ${COLLECTION_LOG_COUNT}.`;
     if (collectionStatus.textContent !== text) collectionStatus.textContent = text;
   }
   // Count the conversion view already visible during factory arrival.
@@ -1086,8 +1086,7 @@ function frame(now) {
   if (godownEl.dataset.view !== godownZone) {
     godownEl.dataset.view = godownZone;
     godownButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.godownView === godownZone)));
-    document.getElementById('godown-title').textContent = godownCopy[godownZone][0];
-    document.getElementById('godown-detail').textContent = godownCopy[godownZone][1];
+    document.getElementById('godown-title').textContent = godownCopy[godownZone];
   }
   const deliveryCopyOpacity = dispatchA * (1 - smooth(godownProgress / 0.1));
   setOpacity(dispatchCopy, deliveryCopyOpacity);

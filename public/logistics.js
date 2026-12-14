@@ -2,24 +2,25 @@ const clamp = (n) => Math.max(0, Math.min(1, n));
 const ease = (n) => { const t = clamp(n); return t * t * (3 - 2 * t); };
 const between = (t, start, end) => ease((t - start) / (end - start));
 const mix = (a, b, t) => a + (b - a) * t;
+const stackPositions = [[0, 0], [0, 1], [1, 0]];
+export const COLLECTION_LOG_COUNT = 3 * stackPositions.length;
 
 export function getCollectionState(progress) {
   const t = clamp(progress);
-  const count = 18;
+  const count = COLLECTION_LOG_COUNT;
   const step = Math.min(t * count, count);
   const active = Math.floor(step);
   const local = step - active;
   const lift = between(local, 0, 0.22);
   const transfer = between(local, 0.22, 0.74);
   const lower = between(local, 0.74, 1);
-  const positions = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [2, 0]];
   const logs = Array.from({ length: count }, (_, i) => {
-    const sourceRow = 5 - Math.floor(i / 3);
+    const sourceRow = 2 - Math.floor(i / 3);
     const sourceCol = i % 3;
     const sourceX = -790 - 125 + sourceCol * 14 + sourceRow * 7;
     const sourceY = 520 - sourceRow * 20 - sourceCol * 4;
-    const [row, col] = positions[i % 6];
-    const targetX = [-350, -40, 270][Math.floor(i / 6)] - 125 + col * 14 + row * 7;
+    const [row, col] = stackPositions[i % stackPositions.length];
+    const targetX = [-350, -40, 270][Math.floor(i / stackPositions.length)] - 125 + col * 14 + row * 7;
     const targetY = 520 - row * 24 - col * 4;
     if (i < active) return { x: targetX, y: targetY, location: 'stacked' };
     if (i > active) return { x: sourceX, y: sourceY, location: 'source' };
@@ -242,11 +243,9 @@ export function drawWorker(g, x, feetY, height, pose = 'stand', motion = 0, faci
 }
 
 function drawBundle(g, x, bottomY) {
-  for (let row = 0; row < 3; row++) {
-    for (let col = 0; col < 3 - row; col++) {
-      drawTimberLog(g, x - 125 + col * 14 + row * 7,
-        bottomY - row * 24 - col * 4, 225, 12);
-    }
+  for (const [row, col] of stackPositions) {
+    drawTimberLog(g, x - 125 + col * 14 + row * 7,
+      bottomY - row * 24 - col * 4, 225, 12);
   }
 }
 

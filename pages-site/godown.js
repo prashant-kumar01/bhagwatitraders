@@ -109,7 +109,6 @@ export function createGodown({ boardModels, doorModel, windowModel }) {
     scene.add(arrow);
   }
   sign('BHAGWATI GODOWN', 21, 0, 11.7, -32);
-  sign('RECEIVING / INTO STORAGE', 7, -10, 2, 25);
 
   function rack(name, zone, x, z) {
     const group = new THREE.Group();
@@ -122,7 +121,7 @@ export function createGodown({ boardModels, doorModel, windowModel }) {
     for (const y of [0.4, 4.4, 8.4]) {
       box(7.8, 0.18, 5.6, shelf, 0, y, 0, group);
     }
-    sign(name.toUpperCase().replaceAll('-', ' / '), 7.5, 0, 9.2, 0, group);
+    sign({ boards: 'BOARDS', doors: 'DOORS', windows: 'WINDOWS' }[zone], 7.5, 0, 9.2, 0, group);
     const outline = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.035, 6), safety);
     outline.position.y = 0.025;
     outline.visible = false;

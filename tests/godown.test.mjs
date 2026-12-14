@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getGodownState } from '../public/godown.js';
+import { Group } from 'three';
+import { createGodown, getGodownState } from '../public/godown.js';
 
 test('the godown enters, visits boards, doors and windows, then returns to the wide stock hall', () => {
   assert.equal(getGodownState(0).opacity, 0);
@@ -24,5 +25,30 @@ test('the camera follows continuous, reversible poses at every godown tour stop'
     const pose = getGodownState(t);
     getGodownState(1 - t);
     assert.deepEqual(getGodownState(t), pose);
+  }
+});
+
+test('godown rack signs display only their product category', () => {
+  const labels = [];
+  const previousDocument = globalThis.document;
+  globalThis.document = {
+    createElement() {
+      return {
+        getContext: () => new Proxy({
+          fillText(text) { labels.push(text); },
+        }, { get: (target, key) => key in target ? target[key] : () => {} }),
+      };
+    },
+  };
+  try {
+    createGodown({
+      boardModels: [new Group(), new Group(), new Group()],
+      doorModel: new Group(),
+      windowModel: new Group(),
+    });
+    assert.deepEqual(labels, ['BHAGWATI GODOWN', 'BOARDS', 'BOARDS', 'BOARDS', 'DOORS', 'DOORS', 'WINDOWS']);
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
   }
 });

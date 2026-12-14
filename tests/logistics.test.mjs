@@ -4,26 +4,26 @@ import { getLogisticsState as state, getYardCamera, getSceneBounds, getRoadsideT
 import { drawDelivery, getDeliveryState } from '../public/dispatch.js';
 
 test('collection moves one log at a time into three stacks and reverses without jumps', () => {
-  for (let i = 0; i < 18; i++) {
-    const start = getCollectionState(i / 18);
-    const middle = getCollectionState((i + 0.5) / 18);
-    const end = getCollectionState((i + 1) / 18);
+  for (let i = 0; i < 9; i++) {
+    const start = getCollectionState(i / 9);
+    const middle = getCollectionState((i + 0.5) / 9);
+    const end = getCollectionState((i + 1) / 9);
     assert.equal(start.logs.filter(log => log.location === 'stacked').length, i);
     assert.equal(middle.logs.filter(log => log.location === 'moving').length, 1);
     assert.equal(end.logs.filter(log => log.location === 'stacked').length, i + 1);
     assert.deepEqual({ x: start.logs[i].x, y: start.logs[i].y }, {
-      x: getCollectionState(Math.max(0, i / 18 - 0.00000001)).logs[i].x,
-      y: getCollectionState(Math.max(0, i / 18 - 0.00000001)).logs[i].y,
+      x: getCollectionState(Math.max(0, i / 9 - 0.00000001)).logs[i].x,
+      y: getCollectionState(Math.max(0, i / 9 - 0.00000001)).logs[i].y,
     });
-    const nearEnd = getCollectionState((i + 1) / 18 - 0.00000001).logs[i];
+    const nearEnd = getCollectionState((i + 1) / 9 - 0.00000001).logs[i];
     assert(Math.abs(nearEnd.x - end.logs[i].x) < 0.001);
     assert(Math.abs(nearEnd.y - end.logs[i].y) < 0.001);
-    assert.deepEqual(getCollectionState((i + 0.5) / 18), middle);
+    assert.deepEqual(getCollectionState((i + 0.5) / 9), middle);
   }
   const end = getCollectionState(1);
   assert.equal(end.cameraX, -650);
   assert.deepEqual(end.logs.map(({ x, y }) => [x, y]), [-350, -40, 270].flatMap(centre =>
-    [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [2, 0]].map(([row, col]) =>
+    [[0, 0], [0, 1], [1, 0]].map(([row, col]) =>
       [centre - 125 + col * 14 + row * 7, 520 - row * 24 - col * 4])));
 });
 
@@ -74,13 +74,13 @@ test('the last yard stack is the lifted cargo, leaving its plot empty until back
       get: (target, key) => key in target ? target[key] : () => {},
     });
     drawLogistics(context, 1200, 760, state(progress));
-    assert.equal(logs.length, 18, `Cargo was duplicated at ${progress}`);
+    assert.equal(logs.length, 9, `Cargo was duplicated at ${progress}`);
     const pickupPlot = logs.filter(log => log.x >= 370 && log.x <= 398 && log.y >= 464 && log.y <= 520);
-    assert.equal(pickupPlot.length, progress === 0 ? 6 : 0, `Unexpected stock in the pickup plot at ${progress}`);
+    assert.equal(pickupPlot.length, progress === 0 ? 3 : 0, `Unexpected stock in the pickup plot at ${progress}`);
   }
 });
 
-test('collection draws exactly the original 18 logs before and after the handoff', () => {
+test('collection draws exactly nine logs before and after the handoff', () => {
   for (const progress of [0, 0.2, 0.5, 0.8, 0.999999, 1]) {
     let logs = 0;
     const context = new Proxy({
@@ -93,7 +93,7 @@ test('collection draws exactly the original 18 logs before and after the handoff
       get: (target, key) => key in target ? target[key] : () => {},
     });
     drawLogistics(context, 1200, 760, state(0), { collectionProgress: progress });
-    assert.equal(logs, 18, `Lost or duplicated logs at ${progress}`);
+    assert.equal(logs, 9, `Lost or duplicated logs at ${progress}`);
   }
 });
 
