@@ -46,7 +46,7 @@ test('godown rack signs display only their product category', () => {
       doorModel: new Group(),
       windowModel: new Group(),
     });
-    assert.deepEqual(labels, ['BHAGWATI GODOWN', 'BOARDS', 'BOARDS', 'BOARDS', 'DOORS', 'DOORS', 'WINDOWS']);
+    assert.deepEqual(labels, ['BHAGWATI INDUSTRIES GODOWN', 'BOARDS', 'BOARDS', 'BOARDS', 'DOORS', 'DOORS', 'WINDOWS']);
     const mainSign = godown.scene.children.find(child => child.isSprite);
     assert.equal(mainSign.material.depthTest, false);
     assert.equal(mainSign.renderOrder, 1);

@@ -437,7 +437,7 @@ function factoryLabel(text, x, y, z, width) {
   return label;
 }
 
-const factoryNameboard = factoryLabel('BHAGWATI FACTORY', 0, 11, -8, 8);
+const factoryNameboard = factoryLabel('BHAGWATI INDUSTRIES FACTORY', 0, 11, -8, 8);
 factoryNameboard.name = 'factory-nameboard';
 const stationLabels = {
   conversion: factoryLabel('01 / LOGS TO BOARDS', -15.2, 5.4, -1, 4.4),

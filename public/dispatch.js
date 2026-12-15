@@ -89,7 +89,7 @@ function godown(g) {
   g.fillStyle = '#fff0cd';
   g.font = '700 43px system-ui';
   g.textAlign = 'center';
-  g.fillText('BHAGWATI GODOWN', 600, 230);
+  g.fillText('BHAGWATI INDUSTRIES GODOWN', 600, 230);
   g.fillStyle = '#394337';
   g.fillRect(365, 290, 475, 215);
   g.fillStyle = '#c9b894';

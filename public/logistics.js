@@ -431,14 +431,14 @@ export function drawFactoryBuilding(g) {
   g.fillStyle = '#9b8b73';
   for (let x = 120; x < 1100; x += 25) g.fillRect(x, 225, 2, 275);
   g.fillStyle = '#283d34';
-  g.fillRect(295, 175, 610, 82);
+  g.fillRect(250, 175, 700, 82);
   g.strokeStyle = '#cfa968';
   g.lineWidth = 3;
-  g.strokeRect(295, 175, 610, 82);
+  g.strokeRect(250, 175, 700, 82);
   g.fillStyle = '#fff0cc';
   g.textAlign = 'center';
   g.font = '700 49px system-ui';
-  g.fillText('Bhagwati Factory', 600, 232);
+  g.fillText('BHAGWATI INDUSTRIES FACTORY', 600, 232, 650);
   g.fillStyle = '#302b25';
   g.fillRect(450, 300, 300, 205);
   g.fillStyle = '#d9b17a';

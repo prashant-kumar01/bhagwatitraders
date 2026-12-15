@@ -186,17 +186,17 @@ function yardScenery(width, height) {
   g.fillStyle = '#515d4f';
   g.beginPath();
   g.moveTo(x - w * 0.05, y + h * 0.06);
-  g.lineTo(x + w * 0.42, y - h * 0.45);
-  g.lineTo(x + w * 1.04, y + h * 0.02);
+  g.lineTo(x + w * 0.5, y - h * 0.45);
+  g.lineTo(x + w * 1.05, y + h * 0.06);
   g.closePath();
   g.fill();
   g.strokeStyle = '#78806b';
   g.lineWidth = 1;
-  for (let i = 0; i < 24; i++) {
-    const roofX = x + i / 24 * w;
+  for (let i = 0; i <= 24; i++) {
+    const roofX = x + (-0.05 + i / 24 * 1.1) * w;
     g.beginPath();
-    g.moveTo(x + w * 0.42, y - h * 0.45);
-    g.lineTo(roofX, y + h * 0.03);
+    g.moveTo(x + w * 0.5, y - h * 0.45);
+    g.lineTo(roofX, y + h * 0.06);
     g.stroke();
   }
   if (!compact) {
@@ -205,7 +205,7 @@ function yardScenery(width, height) {
     g.fillStyle = '#293d30';
     g.font = `700 ${Math.min(18, width * 0.014)}px system-ui`;
     g.textAlign = 'center';
-    g.fillText('BHAGWATI TIMBER YARD', x + w * 0.5, y + h * 0.29);
+    g.fillText('BHAGWATI INDUSTRIES TIMBER YARD', x + w * 0.5, y + h * 0.29);
   }
   const fade = g.createLinearGradient(width * 0.85, 0, width, 0);
   fade.addColorStop(0, 'rgba(0,0,0,0)');
