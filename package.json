@@ -2,7 +2,7 @@
   "name": "bhagwati-traders",
   "version": "1.0.0",
   "private": true,
-  "description": "Bhagwati Traders - wooden boards, doors and windows catalogue with enquiry backend",
+  "description": "Bhagwati Industries - wooden boards, doors and windows catalogue with enquiry backend",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

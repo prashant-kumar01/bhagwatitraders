@@ -183,7 +183,7 @@ app.use((err, req, res, next) => {
 
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log(`Bhagwati Traders running at http://localhost:${PORT}`);
+    console.log(`Bhagwati Industries running at http://localhost:${PORT}`);
     console.log(`SQLite database file: ${DB_FILE}`);
   });
 }

@@ -1,4 +1,4 @@
-# Bhagwati Traders
+# Bhagwati Industries
 
 Website for wooden boards, doors, windows and made-to-order wooden items.
 Express backend, SQLite database stored as a file, and a static interactive frontend in `public/`.
