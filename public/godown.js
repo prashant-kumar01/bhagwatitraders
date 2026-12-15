@@ -108,7 +108,7 @@ export function createGodown({ boardModels, doorModel, windowModel }) {
     arrow.position.set(0, 0.05, z - 1.1);
     scene.add(arrow);
   }
-  sign('BHAGWATI GODOWN', 21, 0, 11.7, -32, scene, true);
+  sign('BHAGWATI INDUSTRIES GODOWN', 21, 0, 11.7, -32, scene, true);
 
   function rack(name, zone, x, z) {
     const group = new THREE.Group();
