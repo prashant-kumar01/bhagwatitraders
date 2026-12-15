@@ -42,6 +42,39 @@ test('carrier lifts, transfers and lowers timber before the secured truck depart
   assert(state(0.75).truckX > state(0.68).truckX);
 });
 
+test('crane wheels roll with movement and reverse when scrolling back', () => {
+  function craneWheels(progress, collectionProgress) {
+    const wheels = [];
+    let position;
+    const context = new Proxy({
+      globalAlpha: 1,
+      createLinearGradient: () => ({ addColorStop() {} }),
+      translate(x, y) { position = { x, y }; },
+      rotate(angle) {
+        if (position.y === 544) wheels.push({ x: position.x, angle });
+      },
+    }, { get: (target, key) => key in target ? target[key] : () => {} });
+    const environment = collectionProgress === undefined ? undefined : { collectionProgress };
+    drawLogistics(context, 1200, 760, state(progress), environment);
+    return wheels.slice(-2);
+  }
+  for (const [first, second] of [
+    [craneWheels(0.01), craneWheels(0.06)],
+    [craneWheels(0, 0.3 / 9), craneWheels(0, 0.6 / 9)],
+  ]) {
+    assert.equal(first.length, 2);
+    assert.equal(second.length, 2);
+    for (let i = 0; i < 2; i++) {
+      assert(second[i].x > first[i].x);
+      assert(Math.abs((second[i].angle - first[i].angle) - (second[i].x - first[i].x) / 28) < 1e-10);
+    }
+  }
+  const before = craneWheels(0, 0.3 / 9);
+  craneWheels(0, 0.6 / 9);
+  assert.deepEqual(craneWheels(0, 0.3 / 9), before);
+  assert.deepEqual(craneWheels(0.1), craneWheels(0.3));
+});
+
 test('truck straps fit the height of both log and board loads', () => {
   for (const cargo of ['logs', 'boards']) {
     const loads = [];

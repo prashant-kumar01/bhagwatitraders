@@ -361,8 +361,10 @@ function drawCarrier(g, state) {
   g.fillRect(base - 40, 426, 65, 54);
   g.fillStyle = '#a6cdd0';
   g.fillRect(base - 31, 435, 47, 31);
-  drawWheel(g, base - 20, 544, 28, 0);
-  drawWheel(g, base + 96, 544, 28, 0);
+  const wheelRadius = 28;
+  const wheelRotation = base / wheelRadius;
+  drawWheel(g, base - 20, 544, wheelRadius, wheelRotation);
+  drawWheel(g, base + 96, 544, wheelRadius, wheelRotation);
 
   const shoulder = { x: base + 85, y: 481 };
   const elbow = { x: base + 165, y: 283 };
